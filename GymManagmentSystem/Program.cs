@@ -57,7 +57,7 @@ namespace MVC05
 
                } ).AddEntityFrameworkStores<GymDbContext>().AddDefaultTokenProviders();
        
-         
+         //mapping
             builder.Services.AddAutoMapper(options =>
             {
                 options.AddProfile(new MappingProfile());
