@@ -1,0 +1,17 @@
+﻿
+@{
+    int pagenumber = 10;
+    string pagetitle = "Test";
+    List<int> numbers = new List<int> { 1, 2, 3, 4 };
+}
+<a asp-controller="Home" asp-action="index">Home</a>
+<head>
+    <title>  This is test page for plans</title>
+</head>
+<body>
+    <p>@pagetitle</p>
+    @foreach(var item in numbers)
+        {
+            <p>@item</p>
+        }
+    </body>

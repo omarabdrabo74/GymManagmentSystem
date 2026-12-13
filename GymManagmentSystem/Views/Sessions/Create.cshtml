@@ -1,0 +1,70 @@
+@model CreateSessionViewModel
+@{
+    ViewData["Title"] = "Schedule session";
+    var trainers = (SelectList)ViewBag.Trainers;
+    var minDate = DateTime.Now.ToString("yyyy-MM-ddTHH:mm");
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Schedule session</h1>
+        <p class="page-sub">Sessions must start in the future. Status is calculated from the dates.</p>
+    </div>
+</div>
+
+@if (!trainers.Any())
+{
+    <div class="callout" style="max-width:860px;margin-bottom:18px">
+        <i class="bi bi-info-circle"></i>
+        <div>There are no trainers yet. <a asp-controller="Trainers" asp-action="Create">Add a trainer</a> first.</div>
+    </div>
+}
+
+<form asp-action="Create" method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Session</h2>
+        <p class="form-section-hint">A trainer can't run two sessions at the same time.</p>
+        <div class="form-grid">
+            <div class="field full">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="input-r" rows="3" placeholder="e.g. Cross Fit Session"></textarea>
+                <span asp-validation-for="Description" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="TrainerId"></label>
+                <select asp-for="TrainerId" asp-items="trainers" class="input-r">
+                    <option value="0">Choose a trainer</option>
+                </select>
+                <span asp-validation-for="TrainerId" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Capacity"></label>
+                <input asp-for="Capacity" type="number" class="input-r" min="1" max="25" placeholder="1 - 25" />
+                <span asp-validation-for="Capacity" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="StartDate"></label>
+                <input asp-for="StartDate" type="datetime-local" class="input-r" min="@minDate" />
+                <div class="field-hint">Must be in the future.</div>
+                <span asp-validation-for="StartDate" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="EndDate"></label>
+                <input asp-for="EndDate" type="datetime-local" class="input-r" min="@minDate" />
+                <div class="field-hint">Must be after the start.</div>
+                <span asp-validation-for="EndDate" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Schedule session</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
